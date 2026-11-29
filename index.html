@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Informatika: Dampak Sosial & Berpikir Kritis</title>
+    <style>
+        :root {
+            --primary-color: #0f766e;
+            --primary-hover: #115e59;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #172554;
+            --text-muted: #64748b;
+            --success: #15803d;
+            --danger: #b91c1c;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: var(--card-bg);
+            max-width: 820px;
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        /* Login Screen Styles */
+        .login-screen {
+            text-align: center;
+        }
+
+        .login-screen h2 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .login-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Quiz Interface */
+        .quiz-interface {
+            display: none;
+        }
+
+        header {
+            margin-bottom: 24px;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #0f172a;
+        }
+
+        .timer-box {
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: var(--danger);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-container {
+            background-color: var(--border-color);
+            height: 8px;
+            border-radius: 4px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            background-color: var(--primary-color);
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .option-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--primary-color);
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #ffedd5;
+            border-color: #ea580c;
+            color: #9a3412;
+        }
+
+        .rationale-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ecfeff;
+            border-left: 4px solid #0f766e;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+
+        footer {
+            margin-top: 24px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 5px solid var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px auto;
+        }
+
+        .student-info-tag {
+            background-color: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="login-box" class="login-screen">
+        <h2>Soal Informatika Tahap 1: Revolusi Industri, Teknologi Digital & Berpikir Kritis</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Silakan masukkan identitas dan token akses Anda</p>
+        
+        <div class="form-group">
+            <label for="student-name">Nama Lengkap Siswa</label>
+            <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzi">
+        </div>
+        
+        <div class="form-group">
+            <label for="access-token">Token Akses Ujian</label>
+            <input type="password" id="access-token" placeholder="Masukkan token khusus">
+        </div>
+
+        <button id="login-btn" class="login-btn">Masuk & Mulai Ujian</button>
+        <p id="error-message" class="error-msg">Token salah atau nama belum diisi!</p>
+    </div>
+
+    <div id="quiz-box" class="quiz-interface">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Soal Informatika Tahap 1</h1>
+                <div id="user-display" class="student-info-tag">Siswa: -</div>
+            </div>
+            <div class="header-meta">
+                <div id="progress-text" class="question-number">Pertanyaan 1 dari 80</div>
+                <div id="timer" class="timer-box">⏱ Sisa Waktu: 30:00</div>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </header>
+
+        <main>
+            <div id="question" class="question-text">Memuat pertanyaan...</div>
+            <div id="options" class="options-list"></div>
+            <div id="rationale" class="rationale-box"></div>
+        </main>
+
+        <footer>
+            <button id="next-btn" class="next-btn">Pertanyaan Berikutnya</button>
+        </footer>
+    </div>
+
+    <div id="result-box" class="result-screen">
+        <h2>Ujian Selesai!</h2>
+        <p id="completion-message" style="color: var(--text-muted); margin-top: 8px;">Berikut hasil latihan Anda:</p>
+        <div id="score" class="score-circle">0</div>
+        <p id="result-summary" style="font-size: 1.1rem; font-weight: 500; margin-bottom: 10px;"></p>
+        <p id="score-details" style="color: var(--text-muted); margin-bottom: 15px;"></p>
+        <p id="student-result-name" style="font-weight: bold; color: var(--text-main);"></p>
+    </div>
+</div>
+
+<script>
+    const validTokens = ["SISWA01", "SISWA02", "SISWA03", "ITCOMP2026", "OPERATORMUDA", "INFORMATIKA30"];
+
+    const quizData = [
+        {
+                "question": "Penemuan mesin uap oleh James Watt pada abad ke-18 membawa perubahan besar pada berbagai sektor industri berikut, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. industri tekstil dan pemintalan benang",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. pertambangan batu bara dan besi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. transportasi kereta api dan kapal uap",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. pengembangan jaringan komputasi awan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. manufaktur barang kerajinan tangan menjadi pabrik",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Komputasi awan (cloud computing) baru muncul pada era digital modern (Industri 4.0), bukan pada abad ke-18 saat mesin uap ditemukan."
+        },
+        {
+                "question": "Revolusi Industri 2.0 yang terjadi pada akhir abad ke-19 memicu perubahan signifikan pada aspek-aspek berikut, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. penggunaan tenaga listrik untuk produksi massal",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. penerapan sistem ban berjalan (assembly line)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. berkembangnya industri baja dan kimia skala besar",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. munculnya alat komunikasi telegraf dan telepon",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. penerapan kecerdasan buatan pada robot otonom",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Kecerdasan buatan (AI) dan robot otonom adalah ciri Revolusi Industri 4.0, sedangkan Industri 2.0 berfokus pada tenaga listrik dan produksi massal."
+        },
+        {
+                "question": "Dampak sosial dan ekonomi yang muncul akibat peralihan tenaga manusia ke tenaga mesin pada Revolusi Industri pertama adalah sebagai berikut, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. meningkatnya arus urbanisasi dari desa ke kota",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. munculnya kelas pekerja buruh pabrik",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. biaya produksi barang menjadi lebih murah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. pemerataan kepemilikan modal di seluruh lapisan masyarakat",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. meningkatnya kapasitas produksi barang secara drastis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri pertama justru memusatkan kepemilikan modal pada kalangan pemilik pabrik (kapitalis), bukan meratakannya ke seluruh masyarakat."
+        },
+        {
+                "question": "Kemunculan Revolusi Industri 3.0 pada paruh kedua abad ke-20 membawa perubahan besar pada berbagai bidang berikut, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. otomatisasi lini perakitan menggunakan komputer",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. perkembangan perangkat lunak dan teknologi informasi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. penggunaan robot terprogram dalam manufaktur",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. penemuan mesin uap berbahan bakar batu bara",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. percepatan komunikasi data jarak jauh",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Mesin uap berbahan bakar batu bara merupakan inovasi utama pada Revolusi Industri 1.0 (abad ke-18), bukan Revolusi Industri 3.0."
+        },
+        {
+                "question": "Konsep Society 5.0 yang berfokus pada keseimbangan kemajuan ekonomi dengan penyelesaian masalah sosial melalui integrasi ruang siber dan fisik pertama kali digagas oleh pemerintah ....",
+                "options": [
+                        {
+                                "text": "A. Amerika Serikat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Jerman",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Jepang",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. Korea Selatan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Tiongkok",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Society 5.0 adalah konsep masyarakat cerdas berpusat pada manusia yang diperkenalkan oleh pemerintah Jepang pada tahun 2019."
+        },
+        {
+                "question": "Program peta jalan nasional yang diluncurkan pemerintah Indonesia untuk mempersiapkan sektor manufaktur menghadapi era Revolusi Industri 4.0 dikenal dengan nama ....",
+                "options": [
+                        {
+                                "text": "A. Making Indonesia 4.0",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. Indonesia Digital 2020",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Smart Indonesia 4.0",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Indonesia Tech Strategy",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Vision Indonesia 4.0",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Making Indonesia 4.0 merupakan peta jalan (roadmap) resmi yang diluncurkan Kementerian Perindustrian RI pada tahun 2018 untuk merevitalisasi industri nasional."
+        },
+        {
+                "question": "Istilah Industrie 4.0 pertama kali diperkenalkan secara resmi ke publik pada acara pameran teknologi industri terbesar di dunia pada tahun 2011, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. Consumer Electronics Show",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Hannover Messe",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Mobile World Congress",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Computex Taipei",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. IFA Berlin",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Istilah Industrie 4.0 pertama kali dipublikasikan pada pameran teknologi industri Hannover Messe di Jerman tahun 2011."
+        },
+        {
+                "question": 'Istilah "Revolusi Industri Keempat" (The Fourth Industrial Revolution) dipopulerkan secara global melalui buku berjudul sama yang ditulis oleh pendiri World Economic Forum (WEF), yaitu ....',
+                "options": [
+                        {
+                                "text": "A. Bill Gates",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Klaus Schwab",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Elon Musk",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Steve Jobs",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Mark Zuckerberg",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Klaus Schwab, pendiri sekaligus ketua eksekutif World Economic Forum, memopulerkan istilah dan konsep Revolusi Industri 4.0 ke seluruh dunia melalui bukunya pada tahun 2016."
+        },
+        {
+                "question": "Sistem pertanian modern yang memanfaatkan sensor IoT, drone, dan analisis data untuk meningkatkan hasil panen dikenal dengan istilah ....",
+                "options": [
+                        {
+                                "text": "A. Traditional Farming",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Smart Farming",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Manual Agriculture",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Organic Plantation",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Classic Cultivation",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Smart Farming (pertanian pintar) merujuk pada pemanfaatan teknologi informasi, sensor, dan otomatisasi untuk mengoptimalkan proses budidaya pertanian."
+        },
+        {
+                "question": "Penerapan teknologi digital, sensor otomatis, dan konektivitas internet dalam pengelolaan tata ruang serta layanan publik perkotaan dikenal dengan istilah ....",
+                "options": [
+                        {
+                                "text": "A. Smart City",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. Green Village",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Urban Area",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Metropolitan Zone",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Industrial Park",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Smart City (kota pintar) adalah konsep pengelolaan kota berbasis teknologi digital untuk meningkatkan efisiensi layanan publik dan kualitas hidup warga."
+        },
+        {
+                "question": "Konsep penggunaan perangkat elektronik yang saling terhubung melalui internet untuk mengontrol pencahayaan, suhu, dan keamanan rumah tangga disebut ....",
+                "options": [
+                        {
+                                "text": "A. Smart Office",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Smart Home",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Smart School",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Smart Hospital",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Smart Market",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Smart Home (rumah pintar) merupakan sistem hunian yang menghubungkan perangkat rumah tangga ke jaringan internet agar dapat dikendalikan secara otomatis maupun jarak jauh."
+        },
+        {
+                "question": "Penerapan teknologi jaringan digital dan sensor otomatis dalam sistem distribusi listrik agar lebih hemat energi dan andal dikenal dengan istilah ....",
+                "options": [
+                        {
+                                "text": "A. Smart Grid",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. Manual Power",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Classic Energy",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Analog Circuit",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Static Volt",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Smart Grid (jaringan listrik pintar) memanfaatkan teknologi informasi dan sensor dua arah untuk memantau serta mengatur pasokan listrik secara otomatis dan efisien."
+        },
+        {
+                "question": "Revolusi Industri 1.0 merupakan titik awal mekanisasi produksi yang memadukan inovasi di bidang ....",
+                "options": [
+                        {
+                                "text": "A. tenaga air dan mesin uap",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. tenaga listrik dan ban berjalan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. komputer dan internet",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. kecerdasan buatan dan robotika",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. big data dan komputasi awan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri 1.0 ditandai dengan peralihan tenaga otot manusia/hewan menjadi mekanisasi menggunakan tenaga air dan mesin uap."
+        },
+        {
+                "question": "Revolusi Industri 2.0 merupakan era produksi massal (mass production) yang ditandai dengan pemanfaatan inovasi di bidang ....",
+                "options": [
+                        {
+                                "text": "A. tenaga uap dan mekanisasi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. tenaga listrik dan lini perakitan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. semikonduktor dan komputer pribadi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. sistem siber-fisik dan IoT",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. bioteknologi dan rekayasa genetika",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri 2.0 memungkinkan produksi barang dalam jumlah besar secara cepat berkat penemuan tenaga listrik dan sistem ban berjalan (assembly line)."
+        },
+        {
+                "question": "Revolusi Industri 4.0 merupakan kelanjutan dari era digital yang memadukan teknologi otomatisasi dengan inovasi di bidang ....",
+                "options": [
+                        {
+                                "text": "A. mesin uap dan alat tenun mekanis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. pembangkit listrik dan telegraf",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. pertukaran data siber dan kecerdasan buatan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. kalkulator mekanik dan mesin ketik",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. radio analog dan televisi hitam putih",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri 4.0 menggabungkan dunia fisik dan digital melalui pertukaran data siber (IoT/Cloud) serta kecerdasan buatan (AI)."
+        },
+        {
+                "question": "Peralihan dari sistem produksi manual menuju era komputasi awal pada Revolusi Industri 3.0 sangat bergantung pada penemuan komponen inti di bidang ....",
+                "options": [
+                        {
+                                "text": "A. semikonduktor dan mikroprosesor",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. roda air dan kincir angin",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mesin diesel dan bahan bakar fosil",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. jalur kereta api dan kapal layar",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. alat tenun kayu dan mesin cetak tangan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Penemuan semikonduktor, transistor, dan mikroprosesor menjadi fondasi utama lahirnya komputer serta otomatisasi digital pada era Industri 3.0."
+        },
+        {
+                "question": "Berikut ini merupakan prinsip desain utama dalam Revolusi Industri 4.0, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. interkoneksi (kemampuan mesin dan manusia terhubung)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. transparansi informasi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. bantuan teknis (technical assistance)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. keputusan terdesentralisasi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. isolasi data secara manual",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Industri 4.0 justru menuntut keterbukaan dan integrasi data secara otomatis antar-sistem, bukan mengisolasinya secara manual."
+        },
+        {
+                "question": "Berikut ini yang merupakan ciri khas dari sistem produksi pada era Revolusi Industri 4.0, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. integrasi sistem fisik dan digital (cyber-physical systems)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. pemantauan proses produksi secara real-time",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. kustomisasi produk secara massal sesuai kebutuhan konsumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. ketergantungan penuh pada pencatatan manual berbasis kertas",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. komunikasi antar-mesin (machine-to-machine)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Produksi pada era Industri 4.0 sudah terdigitalisasi dan otomatis secara real-time, sehingga tidak lagi bergantung pada pencatatan kertas manual."
+        },
+        {
+                "question": "Komponen berikut ini terlibat langsung dalam ekosistem Cyber-Physical Systems (CPS) pada Industri 4.0, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. sensor dan aktuator",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. jaringan komunikasi nirkabel",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. komputasi awan (cloud computing)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mesin ketik mekanik manual",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. perangkat lunak analitik data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Mesin ketik manual merupakan perangkat mekanik konvensional yang tidak memiliki konektivitas digital dalam ekosistem Cyber-Physical Systems."
+        },
+        {
+                "question": "Berikut ini merupakan manfaat utama dari penerapan karakteristik interoperabilitas (keterhubungan antar-sistem) pada Industri 4.0, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. mesin, sensor, dan manusia dapat saling berkomunikasi secara langsung",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. pertukaran data produksi berlangsung secara otomatis dan real-time",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mempermudah pelacakan alur rantai pasok barang",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengharuskan setiap mesin bekerja terpisah tanpa jaringan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mempercepat deteksi kerusakan pada perangkat pabrik",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Interoperabilitas justru menghubungkan seluruh mesin, perangkat, dan manusia dalam satu jaringan terpadu, bukan memisahkannya."
+        },
+        {
+                "question": "Penemuan mesin uap dan mekanisasi industri tekstil menandai dimulainya Revolusi Industri pertama yang terjadi pada kisaran tahun ....",
+                "options": [
+                        {
+                                "text": "A. 1760",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. 1820",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. 1870",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. 1920",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. 1970",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri 1.0 dimulai di Inggris sekitar tahun 1760-an seiring ditemukannya mesin uap dan alat tenun mekanis."
+        },
+        {
+                "question": "Pemanfaatan tenaga listrik untuk menggerakkan lini perakitan produksi massal menjadi tanda dimulainya Revolusi Industri kedua pada kisaran tahun ....",
+                "options": [
+                        {
+                                "text": "A. 1780",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. 1810",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. 1870",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. 1950",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. 1990",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Revolusi Industri 2.0 berlangsung mulai sekitar tahun 1870 saat listrik dan jalur perakitan mulai diterapkan di pabrik-pabrik."
+        },
+        {
+                "question": "Integrasi sistem siber-fisik, IoT, dan komputasi awan dalam industri manufaktur menandai dimulainya Revolusi Industri keempat pada dekade tahun ....",
+                "options": [
+                        {
+                                "text": "A. 1960-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. 1970-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. 1980-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. 1990-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. 2010-an",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Revolusi Industri 4.0 mulai berkembang pesat pada dekade 2010-an seiring integrasi IoT, big data, dan kecerdasan buatan di sektor manufaktur."
+        },
+        {
+                "question": "Kemunculan World Wide Web (WWW) yang mempercepat pertukaran informasi global sebagai bagian dari perkembangan Revolusi Industri 3.0 mulai populer digunakan masyarakat luas pada dekade tahun ....",
+                "options": [
+                        {
+                                "text": "A. 1950-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. 1960-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. 1970-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. 1990-an",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. 2020-an",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Setelah diciptakan oleh Tim Berners-Lee pada akhir 1989, World Wide Web (WWW) mulai diakses luas oleh publik pada dekade 1990-an."
+        },
+        {
+                "question": "Berikut ini merupakan teknologi utama yang menopang transformasi digital pada Revolusi Industri 4.0, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. Cloud Computing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Additive Manufacturing (3D Printing)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Autonomous Robots",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Big Data Analytics",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Typewriter Machine",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Mesin ketik (typewriter) adalah peralatan mekanik lama, sedangkan pilihan A hingga D merupakan pilar teknologi utama Revolusi Industri 4.0."
+        },
+        {
+                "question": "Teknologi yang berfungsi menggabungkan objek maya dua dimensi atau tiga dimensi ke dalam lingkungan nyata secara waktu nyata adalah ....",
+                "options": [
+                        {
+                                "text": "A. Cyber Security",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Augmented Reality",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Cloud Computing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Big Data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Simulation",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Augmented Reality (AR) bekerja dengan menambahkan elemen visual digital secara langsung ke tampilan dunia nyata melalui kamera atau perangkat khusus."
+        },
+        {
+                "question": "Pilar teknologi Industri 4.0 yang berperan melindungi sistem jaringan, data, dan perangkat industri dari serangan siber disebut ....",
+                "options": [
+                        {
+                                "text": "A. Internet of Things",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Additive Manufacturing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. Cyber Security",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. System Integration",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. Augmented Reality",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Cyber Security (keamanan siber) berfungsi melindungi sistem komputer, jaringan, dan data industri dari peretasan maupun kebocoran informasi."
+        },
+        {
+                "question": "Teknologi pencetakan objek tiga dimensi secara berlapis berdasarkan desain digital yang digunakan untuk membuat purwarupa (prototype) produk secara cepat disebut ....",
+                "options": [
+                        {
+                                "text": "A. Cyber Security",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. Additive Manufacturing",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. Cloud Computing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. Big Data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. System Integration",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Additive Manufacturing (dikenal juga sebagai 3D Printing) adalah pilar teknologi Industri 4.0 yang mencetak objek fisik tiga dimensi langsung dari file desain digital."
+        },
+        {
+                "question": "Pemanfaatan teknologi informasi dan komunikasi untuk meningkatkan efisiensi layanan pemerintahan kepada masyarakat disebut dengan ....",
+                "options": [
+                        {
+                                "text": "A. e-Government",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. e-Commerce",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Learning",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Health",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Banking",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Government adalah pemanfaatan teknologi informasi oleh instansi pemerintah untuk memberikan pelayanan publik yang transparan dan cepat."
+        },
+        {
+                "question": "Penerapan teknologi digital dalam proses pembelajaran jarak jauh maupun interaktif di dunia pendidikan biasa disebut dengan ....",
+                "options": [
+                        {
+                                "text": "A. e-Business",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. e-Learning",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. e-Procurement",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Ticketing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Toll",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Learning merujuk pada sistem pembelajaran elektronik yang memanfaatkan internet untuk mengakses materi, diskusi, maupun evaluasi belajar."
+        },
+        {
+                "question": "Pemanfaatan teknologi elektronik dan internet dalam layanan perbankan untuk mempermudah transaksi nasabah disebut dengan ....",
+                "options": [
+                        {
+                                "text": "A. e-Agriculture",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. e-Government",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Banking",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. e-Education",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Logistics",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Banking merupakan layanan perbankan berbasis elektronik yang memudahkan nasabah bertransaksi tanpa harus datang langsung ke kantor bank."
+        },
+        {
+                "question": "Pemanfaatan teknologi informasi dan aplikasi digital untuk mendokumentasikan, memantau, dan melestarikan kondisi lingkungan hidup biasa disebut dengan ....",
+                "options": [
+                        {
+                                "text": "A. e-Environment",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. e-Commerce",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Banking",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Ticketing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Catalog",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Environment merujuk pada penggunaan teknologi informasi dan komunikasi dalam pengelolaan, pemantauan, serta perlindungan lingkungan hidup."
+        },
+        {
+                "question": "Istilah yang mengacu pada kegiatan jual beli barang dan jasa secara elektronik melalui jaringan internet adalah ....",
+                "options": [
+                        {
+                                "text": "A. e-Commerce",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. e-Government",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Learning",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Library",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Journal",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Commerce (perdagangan elektronik) mencakup seluruh aktivitas jual beli produk maupun jasa yang dilakukan melalui jaringan internet."
+        },
+        {
+                "question": "Inovasi teknologi yang dikembangkan secara khusus untuk mempermudah dan mengotomatisasi layanan transaksi keuangan disebut ....",
+                "options": [
+                        {
+                                "text": "A. EdTech (Education Technology)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. FinTech (Financial Technology)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. AgriTech (Agriculture Technology)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. HealthTech (Health Technology)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. CleanTech (Clean Technology)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "FinTech adalah inovasi teknologi di sektor jasa keuangan, seperti dompet digital, pembayaran daring, dan pinjaman berbasis aplikasi."
+        },
+        {
+                "question": "Kegiatan pengadaan barang dan jasa secara elektronik yang dilakukan oleh instansi pemerintah maupun perusahaan swasta dikenal dengan istilah ....",
+                "options": [
+                        {
+                                "text": "A. e-Procurement",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. e-Registration",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Reporting",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Filing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Billing",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Procurement merupakan proses pengadaan atau lelang barang dan jasa secara elektronik untuk meningkatkan transparansi dan efisiensi."
+        },
+        {
+                "question": "Sistem pembayaran pajak secara elektronik melalui aplikasi atau situs resmi pemerintah untuk mempermudah wajib pajak disebut ....",
+                "options": [
+                        {
+                                "text": "A. e-Billing",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. e-Learning",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. e-Health",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. e-Tourism",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. e-Sport",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Billing adalah sistem pembayaran pajak elektronik menggunakan kode billing secara daring tanpa perlu mengantre secara manual."
+        },
+        {
+                "question": "Berikut ini merupakan manfaat penerapan teknologi Smart Farming di bidang pertanian, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. pemantauan kondisi kelembapan tanah secara akurat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. efisiensi penggunaan air dan pupuk tanaman",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. prediksi cuaca dan deteksi dini hama penyakit tanaman",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. peningkatan kualitas dan kuantitas hasil panen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. menghilangkan kebutuhan akan cahaya matahari bagi tanaman",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Teknologi Smart Farming membantu mengoptimalkan kondisi tumbuh tanaman, tetapi tidak dapat menggantikan proses fotosintesis alami yang tetap membutuhkan cahaya matahari."
+        },
+        {
+                "question": "Pemanfaatan rekam medis elektronik (Electronic Health Record) di rumah sakit memberikan manfaat berikut, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. mempercepat akses riwayat kesehatan pasien oleh dokter",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengurangi risiko hilangnya dokumen fisik pasien",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mempermudah koordinasi antar-tenaga medis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. menghemat ruang penyimpanan arsip kertas",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. menggantikan sepenuhnya peran dokter dalam melakukan operasi",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Rekam medis elektronik membantu pengelolaan data dan koordinasi medis, namun keputusan klinis serta tindakan operasi tetap membutuhkan keahlian dokter."
+        },
+        {
+                "question": "Berikut ini adalah dampak positif penerapan teknologi Internet of Things (IoT) dalam bidang kesehatan masyarakat, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. pemantauan detak jantung pasien secara real-time melalui smartwatch",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. pengiriman data kondisi pasien jarak jauh ke pusat layanan medis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. pengingat jadwal konsumsi obat secara otomatis bagi pasien",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. menghilangkan seluruh risiko penularan penyakit menular secara instan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mempercepat respons penanganan darurat medis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Perangkat IoT membantu pemantauan kondisi kesehatan secara dini, tetapi pencegahan penularan penyakit tetap bergantung pada perilaku hidup sehat dan tindakan medis."
+        },
+        {
+                "question": "Berikut ini merupakan manfaat penerapan teknologi digital di bidang kesehatan selama masa pandemi, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. mempermudah pelacakan riwayat kontak penyebaran virus (contact tracing)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mempercepat pendaftaran dan sertifikasi vaksinasi digital",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menyediakan layanan konsultasi dokter jarak jauh untuk mengurangi kerumunan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. menyebarkan informasi edukasi protokol kesehatan secara cepat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. menggantikan kebutuhan tenaga medis di ruang perawatan intensif (ICU)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Teknologi digital membantu pelacakan, administrasi, dan konsultasi jarak jauh, namun perawatan pasien kritis di ruang ICU tetap membutuhkan penanganan langsung oleh dokter dan perawat."
+        },
+        {
+                "question": `Perhatikan pernyataan berikut.
+(1) Mengembangkan literasi digital secara berkelanjutan
+(2) Menutup diri dari perkembangan teknologi informasi baru
+(3) Berpikir kritis dalam menyaring informasi di internet
+(4) Menjaga etika dan sopan santun saat berkomunikasi daring
+(5) Menyebarkan berita tanpa memeriksa kebenarannya
+
+Berdasarkan pernyataan tersebut, sikap bijak sebagai warga digital (digital citizen) ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (3)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (4)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Warga digital yang bijak selalu meningkatkan literasi digital, menyaring kebenaran informasi secara kritis, dan menjaga etika berkomunikasi di dunia maya."
+        },
+        {
+                "question": `Perhatikan pernyataan berikut.
+(1) Mempelajari keterampilan baru sesuai kebutuhan industri
+(2) Mengandalkan satu keahlian lama tanpa mau belajar lagi
+(3) Membangun jejaring kerja sama lintas bidang
+(4) Menolak penggunaan perangkat lunak otomatisasi
+(5) Mampu memecahkan masalah secara kreatif
+
+Sikap yang diperlukan tenaga kerja agar tetap relevan di era Revolusi Industri 4.0 ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Agar mampu bersaing di era Industri 4.0, pekerja perlu terus memperbarui keterampilan (upskilling), berkolaborasi lintas bidang, dan kreatif memecahkan masalah."
+        },
+        {
+                "question": `Perhatikan pernyataan berikut.
+(1) Menggunakan kata sandi yang kuat dan berbeda untuk tiap akun
+(2) Membagikan kode OTP kepada pihak yang mengaku petugas bank
+(3) Mengaktifkan fitur autentikasi dua faktor (2FA)
+(4) Mengunduh aplikasi dari sumber tidak resmi
+(5) Memperbarui sistem operasi dan antivirus secara berkala
+
+Langkah yang tepat untuk menjaga keamanan data pribadi di era digital ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (3)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Keamanan akun digital dijaga dengan kata sandi yang kuat, mengaktifkan autentikasi dua faktor (2FA), dan rutin memperbarui perangkat lunak keamanan."
+        },
+        {
+                "question": `Perhatikan pernyataan berikut.
+(1) Menghormati hak cipta karya digital milik orang lain
+(2) Melakukan perundungan siber (cyberbullying) di kolom komentar
+(3) Menggunakan perangkat lunak berlisensi resmi atau sumber terbuka (open source)
+(4) Membagikan data pribadi teman tanpa izin
+(5) Menggunakan internet untuk hal produktif dan edukatif
+
+Perilaku yang mencerminkan etika pemanfaatan teknologi informasi ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (3)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Etika digital ditunjukkan dengan menghargai hak cipta, menggunakan perangkat lunak legal, serta memanfaatkan internet secara produktif dan aman."
+        },
+        {
+                "question": "Berikut ini merupakan manfaat menerapkan kemampuan berpikir kritis dalam kehidupan sehari-hari, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. terhindar dari penipuan informasi atau berita bohong (hoax)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mampu menyusun argumen berdasarkan fakta dan logika",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. meningkatkan kemampuan mengevaluasi solusi secara objektif",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. selalu memaksakan pendapat pribadi agar diterima orang lain",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. membuat keputusan yang lebih matang dan terukur",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Berpikir kritis mengajarkan sikap terbuka dan objektif terhadap bukti, bukan memaksakan kehendak pribadi kepada orang lain."
+        },
+        {
+                "question": "Seorang pelajar yang memiliki keterampilan berpikir kritis akan memperoleh manfaat berikut dalam proses belajar, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. tidak mudah menyerah saat menghadapi soal analisis yang rumit",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mampu menghubungkan berbagai konsep untuk memecahkan masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. terbiasa menelan mentah-mentah setiap informasi tanpa bertanya",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. lebih mandiri dalam mengevaluasi kebenaran suatu sumber bacaan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. berani mengajukan pertanyaan yang relevan dan mendalam",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Siswa yang berpikir kritis selalu mempertanyakan dan menguji kebenaran informasi sebelum memercayainya."
+        },
+        {
+                "question": "Dalam lingkungan kerja, kemampuan berpikir kritis memberikan keuntungan berikut bagi karyawan, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. mempercepat identifikasi akar penyebab masalah operasional",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. meminimalkan kesalahan dalam pengambilan keputusan strategis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. meningkatkan efektivitas komunikasi berbasis data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. memicu konflik berkepanjangan karena menolak semua ide rekan kerja",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mendorong inovasi dan perbaikan proses kerja",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Berpikir kritis bertujuan mengevaluasi ide secara konstruktif berbasis data demi kemajuan bersama, bukan menolak semua pendapat secara emosional."
+        },
+        {
+                "question": "Dalam bermedia sosial, kemampuan berpikir kritis memberikan manfaat berikut bagi pengguna, kecuali ....",
+                "options": [
+                        {
+                                "text": "A. mampu membedakan antara fakta objektif dan opini pribadi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. tidak mudah terprovokasi oleh judul berita sensasional (clickbait)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mempertimbangkan dampak sebelum mengunggah suatu konten",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. langsung membagikan tautan berhadiah tanpa memeriksa situs resminya",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mampu mengevaluasi kredibilitas akun penyebar informasi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Langsung membagikan tautan yang mencurigakan tanpa verifikasi justru merupakan perilaku tidak kritis yang berisiko menyebarkan penipuan (phishing)."
+        },
+        {
+                "question": "Kemudahan akses belanja daring (e-commerce) dan pembayaran digital saat ini membuat masyarakat dapat membeli barang hanya lewat ponsel. Dampak negatif yang sering muncul dari fenomena ini terhadap perilaku masyarakat adalah ....",
+                "options": [
+                        {
+                                "text": "A. meningkatnya efisiensi waktu berbelanja",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. munculnya gaya hidup konsumtif dan boros",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. terbukanya peluang usaha bagi UMKM lokal",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. berkurangnya biaya transportasi ke pusat perbelanjaan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mudahnya membandingkan harga antar-penjual",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Kemudahan transaksi digital sering kali memicu pembelian impulsif terhadap barang yang sebenarnya tidak dibutuhkan."
+        },
+        {
+                "question": "Penggunaan media sosial yang berlebihan di kalangan remaja dapat membuat mereka lebih sering berinteraksi di dunia maya daripada berbincang langsung dengan keluarga atau tetangga. Dampak negatif dari kondisi tersebut adalah ....",
+                "options": [
+                        {
+                                "text": "A. meluasnya jaringan pertemanan lintas negara",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mudahnya memperoleh informasi terkini",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. melemahnya interaksi sosial langsung di lingkungan sekitar",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. meningkatnya kreativitas pembuatan konten digital",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. terbukanya wadah diskusi komunitas hobi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Terlalu fokus pada komunikasi di media sosial dapat mengurangi kepedulian dan interaksi tatap muka dengan lingkungan terdekat."
+        },
+        {
+                "question": "Otomatisasi sistem perbankan melalui aplikasi mobile banking dan mesin setor-tarik tunai mandiri membuat nasabah jarang datang ke kantor cabang. Salah satu dampak negatif dari kemajuan ini bagi struktur ketenagakerjaan bank adalah ....",
+                "options": [
+                        {
+                                "text": "A. transaksi nasabah dapat dilakukan selama 24 jam",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. berkurangnya kebutuhan tenaga kerja untuk posisi teller konvensional",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. meningkatnya kecepatan proses transfer antar-bank",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. berkurangnya antrean panjang di ruang tunggu bank",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. pencatatan riwayat transaksi menjadi lebih rapi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Otomatisasi layanan transaksi nasabah melalui aplikasi menyebabkan bank mengurangi jumlah loket dan tenaga teller fisik."
+        },
+        {
+                "question": "Penerapan sistem kerja jarak jauh (remote working) dan komunikasi daring yang terus-menerus membuat batas antara jam kerja dan waktu istirahat karyawan menjadi kabur. Dampak negatif yang sering timbul dari situasi ini adalah ....",
+                "options": [
+                        {
+                                "text": "A. berkurangnya biaya transportasi harian ke kantor",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. meningkatnya fleksibilitas lokasi tempat bekerja",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. munculnya kelelahan fisik dan mental (burnout) akibat sulit lepas dari perangkat kerja",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. mudahnya berkoordinasi dengan rekan kerja lintas wilayah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. hematnya waktu perjalanan di jam sibuk",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Keterhubungan digital tanpa batas waktu sering membuat pekerja terus memeriksa pesan pekerjaan di luar jam kerja sehingga memicu kelelahan mental (burnout)."
+        },
+        {
+                "question": "Dalam memecahkan suatu masalah, seseorang harus menetapkan standar atau tolok ukur yang jelas untuk menilai apakah sebuah informasi layak dipercaya atau tidak. Hal ini mencerminkan karakteristik berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. watak",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. kriteria",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. pertimbangan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. prosedur penerapan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Kriteria adalah tolok ukur atau standar penilaian yang digunakan untuk menentukan validitas suatu pernyataan atau sumber informasi."
+        },
+        {
+                "question": "Kemampuan menyusun pernyataan yang didukung oleh bukti-bukti kuat dan alasan yang logis untuk meyakinkan orang lain dalam berpikir kritis disebut dengan karakteristik ....",
+                "options": [
+                        {
+                                "text": "A. watak",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. kriteria",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. argumen",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. pertimbangan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. prosedur penerapan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Argumen merupakan pernyataan atau pendapat yang disusun secara logis dan didukung oleh bukti-bukti yang relevan."
+        },
+        {
+                "question": "Kemampuan merangkum berbagai fakta, menimbang sudut pandang yang berbeda, lalu menarik kesimpulan yang masuk akal mencerminkan karakteristik berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. watak",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. kriteria",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. pertimbangan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. prosedur penerapan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Pertimbangan (judgment) adalah proses menimbang berbagai bukti dan sudut pandang secara menyeluruh sebelum menarik kesimpulan."
+        },
+        {
+                "question": "Kemampuan menerapkan langkah-langkah berpikir kritis secara sistematis untuk memecahkan berbagai persoalan nyata dalam kehidupan sehari-hari mencerminkan karakteristik berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. watak",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. kriteria",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. pertimbangan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. prosedur penerapan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Prosedur penerapan (application procedures) adalah kemampuan mengaplikasikan teknik dan langkah berpikir kritis dalam situasi atau konteks masalah yang berbeda-beda."
+        },
+        {
+                "question": "Rina membandingkan spesifikasi, ulasan pengguna, dan hasil uji performa dari tiga merek laptop berbeda sebelum membeli laptop untuk kuliah. Ia mengecek keaslian ulasan serta menguji kesesuaian fitur dengan kebutuhannya. Kegiatan Rina termasuk dalam tahapan berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Rina membandingkan spesifikasi dan menguji kebenaran ulasan dari berbagai sumber sebelum menentukan pilihan; proses pengujian informasi ini adalah tahap analisis dan evaluasi data."
+        },
+        {
+                "question": "Tim peneliti kesehatan menguji efektivitas dua jenis pupuk organik dengan cara membandingkan data pertumbuhan tanaman di laboratorium dan memeriksa apakah ada faktor luar yang memengaruhi hasil panen. Tahap berpikir kritis yang sedang dilakukan tim tersebut adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Tim peneliti membandingkan hasil eksperimen serta memeriksa variabel pengganggu untuk memastikan validitas data penelitian."
+        },
+        {
+                "question": "Dalam sebuah debat OSIS mengenai larangan membawa ponsel ke sekolah, panitia memeriksa keakuratan data statistik pelanggaran siswa yang diajukan oleh kedua kubu untuk memastikan tidak ada data yang dimanipulasi. Kegiatan tersebut merupakan tahap berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Panitia memverifikasi keakuratan data statistik yang diajukan kedua kubu untuk menilai validitas argumen masing-masing."
+        },
+        {
+                "question": "Sebelum memublikasikan laporan keuangan tahunan, seorang auditor memeriksa kesesuaian antara bukti transaksi fisik dan catatan digital guna memastikan tidak ada kesalahan perhitungan. Tahap berpikir kritis yang dilakukan auditor tersebut adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Auditor menguji validitas dan keakuratan data transaksi yang telah terkumpul, yang merupakan inti dari tahap menganalisis dan mengevaluasi data."
+        },
+        {
+                "question": "Menjelang pemilihan ketua OSIS, Dani membaca visi dan misi seluruh kandidat, mewawancarai beberapa teman sekelas, serta mencatat rekam jejak prestasi tiap calon. Langkah berpikir kritis yang sedang dilakukan Dani adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Dani menghimpun berbagai informasi awal dari visi-misi, wawancara, dan catatan prestasi sebelum menilai para kandidat."
+        },
+        {
+                "question": "Saat mendengar kabar bahwa sekolah akan mengadakan studi wisata ke luar kota, Ayu langsung mencari pengumuman resmi di papan informasi sekolah, bertanya kepada wali kelas, dan membaca surat edaran orang tua. Tindakan Ayu mencerminkan tahap berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Ayu mencari fakta dari berbagai sumber resmi (papan pengumuman, wali kelas, dan surat edaran) untuk memastikan kebenaran kabar yang beredar."
+        },
+        {
+                "question": "Untuk menyusun karya tulis ilmiah mengenai pencemaran sungai, kelompok belajar Budi melakukan observasi langsung ke lokasi, mengambil sampel air, dan mencatat hasil wawancara dengan warga sekitar. Kegiatan tersebut merupakan tahapan berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Kelompok Budi melakukan observasi, pengambilan sampel, dan wawancara sebagai langkah pengumpulan data lapangan."
+        },
+        {
+                "question": "Ketika hendak menulis esai tentang dampak penggunaan kecerdasan buatan di dunia pendidikan, Nisa mengunduh beberapa jurnal ilmiah, mencatat pendapat para pakar pendidikan, dan merangkum hasil survei siswa. Langkah berpikir kritis yang sedang dilakukan Nisa adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Nisa sedang menghimpun berbagai referensi, fakta survei, dan pandangan ahli sebagai bahan kajian awal (tahap mengumpulkan data, pendapat, dan argumen)."
+        },
+        {
+                "question": "Setelah membandingkan biaya, jarak tempuh, dan fasilitas dari berbagai pilihan tempat magang, Farhan akhirnya menetapkan satu perusahaan teknologi yang paling sesuai dengan minat kariernya. Langkah berpikir kritis yang dilakukan Farhan adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Setelah membandingkan seluruh opsi yang ada, Farhan menetapkan pilihan akhir yang paling tepat; ini merupakan tahapan mengambil keputusan."
+        },
+        {
+                "question": "Kepala sekolah menyadari bahwa tingkat keterlambatan siswa meningkat drastis dalam dua minggu terakhir. Ia lalu merumuskan pokok persoalan utama yang menyebabkan hal tersebut sebelum mencari solusinya. Langkah awal berpikir kritis yang dilakukan kepala sekolah adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Kepala sekolah mengenali fenomena peningkatan keterlambatan siswa dan merumuskan pokok persoalannya sebagai langkah awal berpikir kritis."
+        },
+        {
+                "question": "Dalam rapat karang taruna, seluruh anggota sepakat untuk menunda acara festival musik desa dan mengalihkan dananya untuk bantuan banjir setelah menimbang seluruh fakta dan dampak sosialnya. Tahapan berpikir kritis yang tercermin pada akhir rapat tersebut adalah ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        }
+                ],
+                "explanation": "Anggota karang taruna menetapkan kesepakatan bersama mengenai pengalihan dana acara setelah menimbang seluruh fakta yang ada."
+        },
+        {
+                "question": "Dalam diskusi kelompok, Tono menyadari bahwa rencana acara luar ruangan mereka hanya didasarkan pada perkiraan bahwa cuaca akan cerah sepanjang hari tanpa mengecek prakiraan BMKG. Tindakan Tono yang mempertanyakan perkiraan dasar tanpa bukti kuat tersebut merupakan langkah berpikir kritis, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. mengidentifikasi masalah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mengumpulkan data, pendapat, dan argumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis dan mengevaluasi data",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengidentifikasi asumsi",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mengambil keputusan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Mengidentifikasi asumsi adalah langkah mengenali dugaan atau anggapan dasar yang belum terbukti kebenarannya dalam sebuah rencana atau argumen."
+        },
+        {
+                "question": "Berikut bukan merupakan manfaat dari penggunaan teknologi e-Learning di bidang pendidikan, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. materi pembelajaran dapat diakses kapan saja dan di mana saja",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mempermudah interaksi diskusi antara guru dan siswa secara daring",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mengurangi penggunaan kertas untuk tugas dan ujian",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. meniadakan kebutuhan siswa untuk memahami materi pelajaran",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mendokumentasikan rekaman materi ajar secara digital",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "e-Learning hanya mempermudah akses dan penyampaian materi, sedangkan pemahaman tetap membutuhkan proses belajar aktif dari siswa."
+        },
+        {
+                "question": "Berikut bukan merupakan manfaat dari penerapan teknologi informasi dalam bidang transportasi daring, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. memudahkan penumpang memesan kendaraan dari lokasi penjemputan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. memberikan estimasi biaya dan waktu tempuh secara transparan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. meningkatkan pelacakan rute perjalanan demi keamanan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. menghapus seluruh kemacetan lalu lintas di kota besar secara otomatis",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. membuka peluang penghasilan tambahan bagi mitra pengemudi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Transportasi daring mempermudah pemesanan perjalanan, namun tidak serta-merta menghilangkan kemacetan lalu lintas."
+        },
+        {
+                "question": "Berikut bukan merupakan manfaat pemanfaatan teknologi cloud storage dalam perkantoran modern, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. memudahkan kolaborasi penyuntingan dokumen secara bersamaan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. mencadangkan data penting perusahaan agar aman dari kerusakan perangkat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menghemat biaya pembelian server fisik berskala besar",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. menjamin semua file rahasia dapat diakses publik tanpa kata sandi",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mempermudah akses berkas kerja dari berbagai perangkat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Penyimpanan awan (cloud storage) justru dilengkapi pengaturan hak akses dan enkripsi untuk melindungi berkas rahasia agar tidak diakses sembarang orang."
+        },
+        {
+                "question": "Berikut bukan merupakan manfaat dari penerapan teknologi digital di bidang pariwisata, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. memudahkan wisatawan memesan tiket pesawat dan hotel secara daring",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. menyediakan peta navigasi digital menuju lokasi wisata terpencil",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. mempromosikan destinasi wisata lokal ke wisatawan mancanegara",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. merusak kelestarian alam di tempat wisata secara langsung",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. memberikan ulasan dan rating tempat wisata sebagai referensi pengunjung",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Teknologi digital berperan membantu promosi, navigasi, dan reservasi wisata; kerusakan alam disebabkan oleh perilaku manusia atau pengelolaan fisik yang buruk, bukan manfaat teknologi."
+        },
+        {
+                "question": `Perhatikan jenis-jenis keterampilan berikut.
+(1) Mampu berpikir kritis dan memecahkan masalah kompleks
+(2) Menguasai bahasa pemrograman Python
+(3) Mampu berkomunikasi secara efektif dalam tim
+(4) Mengoperasikan mesin CNC manufaktur
+(5) Memiliki kecerdasan emosional dan empati
+
+Softskill yang sangat dibutuhkan pada era Revolusi Industri 4.0 ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Berpikir kritis, komunikasi efektif, dan kecerdasan emosional termasuk softskill (keterampilan interpersonal/pola pikir), sedangkan pemrograman dan pengoperasian mesin adalah hardskill."
+        },
+        {
+                "question": `Perhatikan jenis-jenis keterampilan berikut.
+(1) Kreativitas dan inovasi
+(2) Analisis data menggunakan perangkat lunak statistik
+(3) Kepemimpinan dan manajemen waktu
+(4) Merancang desain grafis vektor
+(5) Kemampuan negosiasi dan resolusi konflik
+
+Keterampilan yang termasuk ke dalam kategori hardskill ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1) dan (2)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1) dan (3)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. (2) dan (4)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. (3) dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (4) dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Analisis data statistik dan desain grafis vektor merupakan kemampuan teknis spesifik yang dapat diukur (hardskill), sedangkan nomor (1), (3), dan (5) adalah softskill."
+        },
+        {
+                "question": `Perhatikan jenis-jenis keterampilan berikut.
+(1) Menginstalasi jaringan komputer lokal (LAN)
+(2) Rasa ingin tahu dan kemauan belajar sepanjang hayat (lifelong learning)
+(3) Mampu bekerja di bawah tekanan
+(4) Membuat basis data relasional dengan SQL
+(5) Etos kerja dan integritas tinggi
+
+Softskill yang mendukung kesuksesan karier di era digital ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Kemauan belajar berkelanjutan, ketahanan bekerja di bawah tekanan, dan integritas adalah sikap kerja (softskill), sedangkan instalasi LAN dan SQL adalah hardskill."
+        },
+        {
+                "question": `Perhatikan jenis-jenis keterampilan berikut.
+(1) Mampu mengelola emosi dan stres saat menghadapi tenggat waktu
+(2) Mampu menulis kode aplikasi web menggunakan JavaScript
+(3) Terbuka terhadap kritik dan umpan balik yang membangun
+(4) Mampu mengoperasikan perangkat lunak desain 3D CAD
+(5) Mampu mendengarkan secara aktif dalam diskusi tim
+
+Softskill yang penting dimiliki di dunia kerja modern ditunjukkan oleh nomor ....`,
+                "options": [
+                        {
+                                "text": "A. (1), (2), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. (1), (3), dan (5)",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "C. (2), (3), dan (4)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. (2), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "E. (3), (4), dan (5)",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Pengelolaan emosi, keterbukaan terhadap umpan balik, dan mendengarkan secara aktif adalah softskill, sedangkan pemrograman JavaScript dan desain CAD adalah hardskill."
+        },
+        {
+                "question": "Berikut ini bukan merupakan contoh peran big data dalam bidang bisnis dan pemasaran, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. menganalisis pola perilaku belanja konsumen",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. memberikan rekomendasi produk yang relevan kepada pelanggan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. memprediksi tren permintaan pasar di masa mendatang",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. merakit komponen fisik kendaraan di pabrik",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mengoptimalkan strategi penentuan harga promosi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Perakitan fisik komponen merupakan tugas robotika/otomasi manufaktur, bukan fungsi pengolahan data berskala besar (big data analytics)."
+        },
+        {
+                "question": "Berikut ini bukan merupakan contoh pemanfaatan big data dalam pengelolaan kota pintar (smart city), yaitu ....",
+                "options": [
+                        {
+                                "text": "A. menganalisis kepadatan arus lalu lintas untuk pengaturan lampu merah",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. memprediksi tingkat konsumsi energi listrik masyarakat",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. memetakan wilayah rawan bencana berdasarkan data cuaca historis",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengaspal jalan raya yang berlubang secara fisik",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mendeteksi pola kriminalitas untuk peningkatan keamanan kota",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Big data berperan dalam pemetaan dan analisis kondisi jalan, sedangkan perbaikan fisik pengaspalan dilakukan oleh peralatan konstruksi."
+        },
+        {
+                "question": "Berikut ini bukan merupakan contoh peran big data dalam bidang pertanian modern, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. menganalisis data riwayat curah hujan dan iklim selama puluhan tahun",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. memprediksi potensi serangan hama berdasarkan pola perubahan suhu",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menentukan waktu tanam dan panen yang paling optimal",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. membajak lahan sawah menggunakan traktor mekanis",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. memetakan tingkat kesuburan tanah dari ribuan sampel sensor",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Membajak sawah adalah pekerjaan mekanis fisik di lapangan, sedangkan pilihan A, B, C, dan E merupakan analisis kumpulan data pertanian (big data)."
+        },
+        {
+                "question": "Berikut ini bukan merupakan contoh peran big data dalam bidang transportasi dan logistik, yaitu ....",
+                "options": [
+                        {
+                                "text": "A. menentukan rute pengiriman barang tercepat berdasarkan riwayat kemacetan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "B. memprediksi jadwal perawatan armada kendaraan sebelum terjadi kerusakan",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "C. menganalisis lonjakan permintaan pengiriman barang pada hari raya",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        },
+                        {
+                                "text": "D. mengemudikan truk pengangkut barang secara fisik di jalan tol",
+                                "isCorrect": true,
+                                "rationale": "Jawaban ini benar."
+                        },
+                        {
+                                "text": "E. mengoptimalkan kapasitas muatan gudang berdasarkan pola distribusi",
+                                "isCorrect": false,
+                                "rationale": "Pilihan ini tidak tepat."
+                        }
+                ],
+                "explanation": "Mengemudikan kendaraan secara fisik adalah tugas pengemudi atau sistem kendali kendaraan, sedangkan pilihan A, B, C, dan E merupakan analisis kumpulan data logistik (big data)."
+        }
+];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let totalTime = 30 * 60; // 30 menit
+    let timerInterval;
+    let studentName = "";
+
+    const loginBox = document.getElementById('login-box');
+    const quizBox = document.getElementById('quiz-box');
+    const resultBox = document.getElementById('result-box');
+    const inputName = document.getElementById('student-name');
+    const inputToken = document.getElementById('access-token');
+    const loginBtn = document.getElementById('login-btn');
+    const errorMsg = document.getElementById('error-message');
+    
+    const userDisplay = document.getElementById('user-display');
+    const questionElement = document.getElementById('question');
+    const optionsContainer = document.getElementById('options');
+    const progressText = document.getElementById('progress-text');
+    const progressBar = document.getElementById('progress-bar');
+    const rationaleBox = document.getElementById('rationale');
+    const nextButton = document.getElementById('next-btn');
+    const scoreElement = document.getElementById('score');
+    const resultSummary = document.getElementById('result-summary');
+    const scoreDetails = document.getElementById('score-details');
+    const studentResultName = document.getElementById('student-result-name');
+    const timerElement = document.getElementById('timer');
+    const completionMessage = document.getElementById('completion-message');
+
+    // EVENT LOGIN
+    loginBtn.addEventListener('click', () => {
+        const enteredName = inputName.value.trim();
+        const enteredToken = inputToken.value.trim();
+
+        if (enteredName !== "" && validTokens.includes(enteredToken)) {
+            studentName = enteredName;
+            errorMsg.style.display = 'none';
+            loginBox.style.display = 'none';
+            quizBox.style.display = 'block';
+            
+            userDisplay.innerText = `Siswa: ${studentName}`;
+            startQuiz();
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    });
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        totalTime = 30 * 60; // 30 menit
+        resultBox.style.display = 'none';
+        completionMessage.innerText = "Berikut hasil latihan Anda:";
+        
+        clearInterval(timerInterval);
+        startTimer();
+        showQuestion();
+    }
+
+    function startTimer() {
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            totalTime--;
+            updateTimerDisplay();
+
+            if (totalTime <= 0) {
+                clearInterval(timerInterval);
+                completionMessage.innerText = "Waktu latihan telah habis.";
+                showResults();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(totalTime / 60);
+        const seconds = totalTime % 60;
+        timerElement.innerText = `⏱ Sisa Waktu: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (totalTime < 300) { // Sisa < 5 menit
+            timerElement.style.backgroundColor = "#fee2e2";
+            timerElement.style.color = "#dc2626";
+        } else {
+            timerElement.style.backgroundColor = "#f1f5f9";
+            timerElement.style.color = "#475569";
+        }
+    }
+
+    function showQuestion() {
+        resetState();
+        let currentQuestion = quizData[currentQuestionIndex];
+        
+        progressText.innerText = `Pertanyaan ${currentQuestionIndex + 1} dari ${quizData.length}`;
+        progressBar.style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+        questionElement.innerText = `${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+
+        currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.innerText = option.text;
+            button.classList.add('option-btn');
+            if (option.isCorrect) button.dataset.correct = option.isCorrect;
+            button.dataset.rationale = option.rationale;
+            button.addEventListener('click', selectAnswer);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function resetState() {
+        nextButton.style.display = 'none';
+        rationaleBox.style.display = 'none';
+        rationaleBox.innerText = '';
+        while (optionsContainer.firstChild) {
+            optionsContainer.removeChild(optionsContainer.firstChild);
+        }
+    }
+
+    function selectAnswer(e) {
+        const selectedButton = e.target;
+        const isCorrect = selectedButton.dataset.correct === "true";
+        
+        if (isCorrect) {
+            selectedButton.classList.add('correct');
+            score++;
+        } else {
+            selectedButton.classList.add('wrong');
+        }
+
+        Array.from(optionsContainer.children).forEach(button => {
+            if (button.dataset.correct === "true") button.classList.add('correct');
+            button.disabled = true;
+        });
+
+        rationaleBox.innerHTML = `<strong>Pembahasan:</strong> ${quizData[currentQuestionIndex].explanation}`;
+        rationaleBox.style.display = 'block';
+
+        nextButton.style.display = 'block';
+        if (quizData.length === currentQuestionIndex + 1) {
+            nextButton.innerText = "Lihat Hasil Skor";
+        } else {
+            nextButton.innerText = "Pertanyaan Berikutnya";
+        }
+    }
+
+    function showResults() {
+        clearInterval(timerInterval);
+        quizBox.style.display = 'none';
+        resultBox.style.display = 'block';
+        
+        const finalScore = Math.round((score / quizData.length) * 100);
+        scoreElement.innerText = finalScore;
+        studentResultName.innerText = `Nama Peserta: ${studentName}`;
+        scoreDetails.innerText = `Anda menjawab benar sebanyak ${score} dari ${quizData.length} pertanyaan.`;
+
+        if (finalScore >= 85) {
+            resultSummary.innerText = "Hasil latihan sangat baik. Pertahankan pemahamanmu!";
+            resultSummary.style.color = "var(--success)";
+        } else if (finalScore >= 65) {
+            resultSummary.innerText = "Hasil latihan cukup baik. Pelajari kembali soal yang belum tepat.";
+            resultSummary.style.color = "var(--primary-color)";
+        } else {
+            resultSummary.innerText = "Ayo pelajari kembali materi dan coba latihan sekali lagi.";
+            resultSummary.style.color = "var(--danger)";
+        }
+    }
+
+    nextButton.addEventListener('click', () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    });
+</script>
+</body>
+</html>
